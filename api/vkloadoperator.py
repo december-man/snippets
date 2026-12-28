@@ -162,15 +162,12 @@ class VKLoadOperator(SQLExecuteQueryCustomOperator):
                 rows = []
                 for item in items:
                     row = {**(item.get("dimensions") or {}), **(item.get("metrics") or {})}
-                    if "cost" in row:
-                        raw_cost = row.get("cost")
-                        if raw_cost is None or raw_cost == "":
-                            row["cost"] = None
-                        else:
-                            scaled = Decimal(str(raw_cost)) / Decimal("10000")
-                            row["cost"] = format(scaled, "f").rstrip("0").rstrip(".") or "0"
-                    if "spend" in header and "spend" not in row:
-                        row["spend"] = row.get("cost")
+                    row["cost"] = (
+                        format(Decimal(str(row["cost"])) / Decimal("10000"), "f")
+                        .rstrip("0")
+                        .rstrip(".")
+                        or "0"
+                    )
                     rows.append(row)
 
                 df = pd.DataFrame(rows)
