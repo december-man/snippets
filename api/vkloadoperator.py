@@ -16,41 +16,6 @@ class VKLoadOperator(SQLExecuteQueryCustomOperator):
         super().__init__(sql="", **kwargs)
         self.conn_id = conn_id
 
-    @staticmethod
-    def _scale_cost(value):
-        if value is None or value == "":
-            return None
-        scaled = Decimal(str(value)) / Decimal("10000")
-        return format(scaled, "f").rstrip("0").rstrip(".") or "0"
-
-    @staticmethod
-    def _extract_url(item):
-        if item.get("url") not in (None, ""):
-            return item.get("url")
-        utm_settings = item.get("utm_settings")
-        if isinstance(utm_settings, dict):
-            return utm_settings.get("url_with_utm_tags")
-        return utm_settings
-
-    def _copy_df(self, hook, target_table, df, header):
-        for col in header:
-            if col not in df.columns:
-                df[col] = None
-
-        buf = StringIO()
-        df[header].to_csv(buf, index=False, header=False, encoding="utf-8-sig")
-        buf.seek(0)
-
-        with closing(hook.get_conn()) as conn:
-            with closing(conn.cursor()) as cur:
-                self.sql = (
-                    f"COPY {target_table} FROM STDIN "
-                    "WITH (FORMAT CSV, HEADER FALSE, DELIMITER ',')"
-                )
-                cur.copy_expert(self.sql, buf)
-                self.log.info(f"COPY {cur.rowcount}")
-                conn.commit()
-
     def execute(self, context: "Context") -> None:
         hook = self.get_db_hook()
 
@@ -110,10 +75,30 @@ class VKLoadOperator(SQLExecuteQueryCustomOperator):
                 for item in items:
                     row = dict(item)
                     if "url" in header:
-                        row["url"] = self._extract_url(item)
+                        if item.get("url") not in (None, ""):
+                            row["url"] = item.get("url")
+                        elif isinstance(item.get("utm_settings"), dict):
+                            row["url"] = item["utm_settings"].get("url_with_utm_tags")
+                        else:
+                            row["url"] = item.get("utm_settings")
                     rows.append(row)
                 df = pd.DataFrame(rows)
-                self._copy_df(hook, target_table, df, header)
+                for col in header:
+                    if col not in df.columns:
+                        df[col] = None
+                buf = StringIO()
+                df[header].to_csv(buf, index=False, header=False, encoding="utf-8-sig")
+                buf.seek(0)
+
+                with closing(hook.get_conn()) as conn:
+                    with closing(conn.cursor()) as cur:
+                        self.sql = (
+                            f"COPY {target_table} FROM STDIN "
+                            "WITH (FORMAT CSV, HEADER FALSE, DELIMITER ',')"
+                        )
+                        cur.copy_expert(self.sql, buf)
+                        self.log.info(f"COPY {cur.rowcount}")
+                        conn.commit()
         else:
             url = f"{base_url}/{report}/report/get"
             if self.params.get("DIMENSIONS"):
@@ -178,10 +163,30 @@ class VKLoadOperator(SQLExecuteQueryCustomOperator):
                 for item in items:
                     row = {**(item.get("dimensions") or {}), **(item.get("metrics") or {})}
                     if "cost" in row:
-                        row["cost"] = self._scale_cost(row.get("cost"))
+                        raw_cost = row.get("cost")
+                        if raw_cost is None or raw_cost == "":
+                            row["cost"] = None
+                        else:
+                            scaled = Decimal(str(raw_cost)) / Decimal("10000")
+                            row["cost"] = format(scaled, "f").rstrip("0").rstrip(".") or "0"
                     if "spend" in header and "spend" not in row:
                         row["spend"] = row.get("cost")
                     rows.append(row)
 
                 df = pd.DataFrame(rows)
-                self._copy_df(hook, target_table, df, header)
+                for col in header:
+                    if col not in df.columns:
+                        df[col] = None
+                buf = StringIO()
+                df[header].to_csv(buf, index=False, header=False, encoding="utf-8-sig")
+                buf.seek(0)
+
+                with closing(hook.get_conn()) as conn:
+                    with closing(conn.cursor()) as cur:
+                        self.sql = (
+                            f"COPY {target_table} FROM STDIN "
+                            "WITH (FORMAT CSV, HEADER FALSE, DELIMITER ',')"
+                        )
+                        cur.copy_expert(self.sql, buf)
+                        self.log.info(f"COPY {cur.rowcount}")
+                        conn.commit()
