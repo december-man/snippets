@@ -1,0 +1,92 @@
+# Increment generated from STTM for key.yaml (extracts section)
+# Note: T0600/T0605/T0607 have no prior entries in the dev snapshot; shift dwh_range
+# above existing ranges when merging into environments with earlier dict_cd entries.
+extracts:
+  GK__T0600_s01_api_vk_campaigns:
+    key_table: k_t0600_s01_api_vk_campaigns
+    source_column_list:
+      - id
+    source_schema: stg
+    source_table: s_api_vk_campaigns
+    source_where_cond: null
+    dwh_range: 0
+    dq:
+      schema: key
+      table: k_t0600_s01_api_vk_campaigns
+      stop_on_dq_fail: true
+
+  GK__T0600_s01_api_tiktok_campaigns:
+    key_table: k_t0600_s01_api_tiktok_campaigns
+    source_column_list:
+      - campaign_id
+    source_schema: stg
+    source_table: s_api_tiktok_campaigns
+    source_where_cond: null
+    dwh_range: 1000000
+
+  GK__T0605_s01_api_vk_adgroups:
+    key_table: k_t0605_s01_api_vk_adgroups
+    source_column_list:
+      - id
+    source_schema: stg
+    source_table: s_api_vk_adgroups
+    source_where_cond: null
+    dwh_range: 0
+    dq:
+      schema: key
+      table: k_t0605_s01_api_vk_adgroups
+      stop_on_dq_fail: true
+
+  GK__T0605_s01_api_tiktok_adgroups:
+    key_table: k_t0605_s01_api_tiktok_adgroups
+    source_column_list:
+      - adgroup_id
+    source_schema: stg
+    source_table: s_api_tiktok_adgroups
+    source_where_cond: null
+    dwh_range: 1000000
+
+  GK__T0607_s01_api_vk_ads:
+    key_table: k_t0607_s01_api_vk_ads
+    source_column_list:
+      - id
+    source_schema: stg
+    source_table: s_api_vk_ads
+    source_where_cond: null
+    dwh_range: 0
+    dq:
+      schema: key
+      table: k_t0607_s01_api_vk_ads
+      stop_on_dq_fail: true
+
+  GK__T0607_s01_api_tiktok_ads:
+    key_table: k_t0607_s01_api_tiktok_ads
+    source_column_list:
+      - ad_id
+    source_schema: stg
+    source_table: s_api_tiktok_ads
+    source_where_cond: null
+    dwh_range: 10000000
+
+  # Existing entry updated with DQ overflow check before adding tariffplanbook range:
+  GK__T0802_s01_s_sbn_adm_tariffrates:
+    key_table: k_t0802_s01_s_sbn_adm_tariffrates
+    source_column_list:
+      - rateid
+    source_schema: stg
+    source_table: s_sbn_adm_tariffrates
+    source_where_cond: null
+    dwh_range: 0
+    dq:
+      schema: key
+      table: k_t0802_s01_s_sbn_adm_tariffrates
+      stop_on_dq_fail: true
+
+  GK__T0802_s01_s_sbn_adm_tariffplanbook:
+    key_table: k_t0802_s01_s_sbn_adm_tariffplanbook
+    source_column_list:
+      - tariffplanid
+    source_schema: stg
+    source_table: s_sbn_adm_tariffplanbook
+    source_where_cond: null
+    dwh_range: 100000
