@@ -1,0 +1,9 @@
+variables:
+  dwh_range: "100000"
+checks for k_t0802_s01_s_sbn_adm_tariffrates:
+  - check_for_threshold:
+      name: check for dwh_key threshold
+      check_for_threshold query: |
+        SELECT (${dwh_range}::INT8 <= 1.1 * ${MAX_ROW})::INT
+      fail:
+        when = 1
