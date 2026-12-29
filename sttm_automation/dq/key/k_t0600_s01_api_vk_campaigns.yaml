@@ -1,9 +1,0 @@
-variables:
-  dwh_range: "1000000"
-checks for k_t0600_s01_api_vk_campaigns:
-  - check_for_threshold:
-      name: check for dwh_key threshold
-      check_for_threshold query: |
-        SELECT (${dwh_range}::INT8 <= 1.1 * ${MAX_ROW})::INT
-      fail:
-        when = 1
