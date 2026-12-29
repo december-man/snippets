@@ -162,11 +162,8 @@ class VKLoadOperator(SQLExecuteQueryCustomOperator):
                 rows = []
                 for item in items:
                     row = {**(item.get("dimensions") or {}), **(item.get("metrics") or {})}
-                    row["cost"] = (
-                        format(Decimal(str(row["cost"])) / Decimal("10000"), "f")
-                        .rstrip("0")
-                        .rstrip(".")
-                        or "0"
+                    row["cost"] = format(
+                        (Decimal(str(row["cost"])) / Decimal("10000")).normalize(), "f"
                     )
                     rows.append(row)
 
