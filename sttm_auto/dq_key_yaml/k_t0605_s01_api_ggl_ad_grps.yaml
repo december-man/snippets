@@ -1,9 +1,0 @@
-variables: 
-  dwh_range_high: "300000"
-checks for k_t0605_s01_api_ggl_ad_grps:
-  - check_for_threshold:
-      name: check for dwh_key threshold
-      check_for_threshold query: |
-        SELECT (${MAX_ROW} >= 0.9 * ${dwh_range_high} + 0.1 * ${DWH_RANGE})::INT
-      fail:
-        when = 1

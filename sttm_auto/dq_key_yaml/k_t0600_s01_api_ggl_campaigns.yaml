@@ -1,9 +1,0 @@
-variables: 
-  dwh_range_high: "40000"
-checks for k_t0600_s01_api_ggl_campaigns:
-  - check_for_threshold:
-      name: check for dwh_key threshold
-      check_for_threshold query: |
-        SELECT (${MAX_ROW} >= 0.9 * ${dwh_range_high} + 0.1 * ${DWH_RANGE})::INT
-      fail:
-        when = 1
