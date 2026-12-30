@@ -1,0 +1,61 @@
+# DQ increment for w_t0428_ev_adgrp.yaml (compare_types intentionally untouched)
+- compare_with_stage_26:
+    name: Compare count of stg and work tables for w_t0428_ev_adgrp ev_adgrp_dict_cd = 26
+    compare_with_stage_26 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_api_apf_in_app_events_report_iskra_andr s
+           JOIN (SELECT DISTINCT adgroup_id
+                   FROM stg.s_api_tiktok_adgroups) s2
+             ON s2.adgroup_id = s.adset_id
+          WHERE s.media_source IN ('tiktokglobal_int')
+            AND s.adset_id IS NOT NULL)
+      -
+        (SELECT COUNT(*) FROM work.w_t0428_ev_adgrp_26)
+    fail:
+      when <> 0
+- compare_with_stage_28:
+    name: Compare count of stg and work tables for w_t0428_ev_adgrp ev_adgrp_dict_cd = 28
+    compare_with_stage_28 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_api_apf_in_app_events_report_iskra_ios s
+           JOIN (SELECT DISTINCT adgroup_id
+                   FROM stg.s_api_tiktok_adgroups) s2
+             ON s2.adgroup_id = s.adset_id
+          WHERE s.media_source IN ('tiktokglobal_int')
+            AND s.adset_id IS NOT NULL)
+      -
+        (SELECT COUNT(*) FROM work.w_t0428_ev_adgrp_28)
+    fail:
+      when <> 0
+- compare_with_stage_30:
+    name: Compare count of stg and work tables for w_t0428_ev_adgrp ev_adgrp_dict_cd = 30
+    compare_with_stage_30 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_api_apf_in_app_events_retarget_iskra_andr s
+           JOIN (SELECT DISTINCT adgroup_id
+                   FROM stg.s_api_tiktok_adgroups) s2
+             ON s2.adgroup_id = s.adset_id
+          WHERE s.media_source IN ('tiktokglobal_int')
+            AND s.adset_id IS NOT NULL)
+      -
+        (SELECT COUNT(*) FROM work.w_t0428_ev_adgrp_30)
+    fail:
+      when <> 0
+- compare_with_stage_32:
+    name: Compare count of stg and work tables for w_t0428_ev_adgrp ev_adgrp_dict_cd = 32
+    compare_with_stage_32 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_api_apf_in_app_events_retarget_iskra_ios s
+           JOIN (SELECT DISTINCT adgroup_id
+                   FROM stg.s_api_tiktok_adgroups) s2
+             ON s2.adgroup_id = s.adset_id
+          WHERE s.media_source IN ('tiktokglobal_int')
+            AND s.adset_id IS NOT NULL)
+      -
+        (SELECT COUNT(*) FROM work.w_t0428_ev_adgrp_32)
+    fail:
+      when <> 0

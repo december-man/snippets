@@ -1,0 +1,60 @@
+# DQ increment for w_t0415_ev_txt.yaml (compare_types intentionally untouched)
+- compare_with_stage_56:
+    name: Compare count of stg and work tables for w_t0415_ev_txt with ev_txt_dict_cd = 56
+    compare_with_stage_56 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM (SELECT docid, attrrefid, attrvalue
+                   FROM stg.s_sbn_adm_docattrs
+                  WHERE attrrefid = 'DC_RECEIVER'
+                    AND actualstate = 0
+                    AND attrvalue IS NOT NULL) s1
+           FULL JOIN (SELECT docid, attrrefid, attrvalue
+                        FROM stg.s_sbn_adm_docattrs
+                       WHERE attrrefid = 'DC_SUBJ_ACCNUM'
+                         AND actualstate = 0
+                         AND attrvalue IS NOT NULL) s2
+             ON s1.docid = s2.docid)
+      -
+        (SELECT COUNT(*) FROM work.w_t0415_ev_txt_56)
+    fail:
+      when <> 0
+- compare_with_stage_57:
+    name: Compare count of stg and work tables for w_t0415_ev_txt with ev_txt_dict_cd = 57
+    compare_with_stage_57 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_sbn_adm_docattrs s
+          WHERE s.attrrefid = 'DC_KOM_71A_TEXT'
+            AND s.actualstate = 0
+            AND s.attrvalue IS NOT NULL)
+      -
+        (SELECT COUNT(*) FROM work.w_t0415_ev_txt_57)
+    fail:
+      when <> 0
+- compare_with_stage_58:
+    name: Compare count of stg and work tables for w_t0415_ev_txt with ev_txt_dict_cd = 58
+    compare_with_stage_58 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_sbn_adm_docattrs s
+          WHERE s.attrrefid = 'DC_SUBJ_NAME'
+            AND s.actualstate = 0
+            AND s.attrvalue IS NOT NULL)
+      -
+        (SELECT COUNT(*) FROM work.w_t0415_ev_txt_58)
+    fail:
+      when <> 0
+- compare_with_stage_59:
+    name: Compare count of stg and work tables for w_t0415_ev_txt with ev_txt_dict_cd = 59
+    compare_with_stage_59 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_sbn_adm_docattrs s
+          WHERE s.attrrefid = 'BENEFICIARY_BIC'
+            AND s.actualstate = 0
+            AND s.attrvalue IS NOT NULL)
+      -
+        (SELECT COUNT(*) FROM work.w_t0415_ev_txt_59)
+    fail:
+      when <> 0

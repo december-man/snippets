@@ -1,0 +1,57 @@
+# Existing Iskra DQ checks in w_t0402_ev_prty.yaml updated with 'tiktokglobal_int' in media_source filter
+- compare_with_stage_28:
+    name: Compare count of stg and work tables for w_t0402_ev_prty with ev_prty_dict_cd = 28
+    compare_with_stage_28 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_api_apf_in_app_events_report_iskra_andr s
+           JOIN stg.s_sbn_adm_clients s1
+             ON s1.clientid = s.customer_user_id::NUMERIC
+            AND s1.subjtypeid = 4
+          WHERE s.media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int'))
+      -
+        (SELECT COUNT(*) FROM work.w_t0402_ev_prty_28)
+    fail:
+      when <> 0
+- compare_with_stage_29: # Данные могут не приходить
+    name: Compare count of stg and work tables for w_t0402_ev_prty with ev_prty_dict_cd = 29
+    compare_with_stage_29 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_api_apf_in_app_events_report_iskra_ios s
+           JOIN stg.s_sbn_adm_clients s1
+             ON s1.clientid = s.customer_user_id::NUMERIC
+            AND s1.subjtypeid = 4
+          WHERE s.media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int'))
+      -
+        (SELECT COUNT(*) FROM work.w_t0402_ev_prty_29)
+    fail:
+      when <> 0
+- compare_with_stage_30:
+    name: Compare count of stg and work tables for w_t0402_ev_prty with ev_prty_dict_cd = 30
+    compare_with_stage_30 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_api_apf_in_app_events_retarget_iskra_andr s
+           JOIN stg.s_sbn_adm_clients s1
+             ON s1.clientid = s.customer_user_id::NUMERIC
+            AND s1.subjtypeid = 4
+            AND s.media_source in ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int'))
+      -
+        (SELECT COUNT(*) FROM work.w_t0402_ev_prty_30)
+    fail:
+      when <> 0
+- compare_with_stage_31:
+    name: Compare count of stg and work tables for w_t0402_ev_prty with ev_prty_dict_cd = 31
+    compare_with_stage_31 query: |
+      SELECT
+        (SELECT COUNT(*)
+           FROM stg.s_api_apf_in_app_events_retarget_iskra_ios s
+           JOIN stg.s_sbn_adm_clients s1
+             ON s1.clientid = s.customer_user_id::NUMERIC
+            AND s1.subjtypeid = 4
+            AND s.media_source in ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int'))
+      -
+        (SELECT COUNT(*) FROM work.w_t0402_ev_prty_31)
+    fail:
+      when <> 0

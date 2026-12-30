@@ -1,0 +1,26 @@
+# dds.yaml increment: route T0415 subtype 56 (DC_RECEIVER + DC_SUBJ_ACCNUM FULL JOIN)
+#                     to dds_scd_load_without_delete_lazy alongside subtypes 47..50.
+dds_jobs_increment:
+  DDS__T0415_ev_txt_scd_load_without_delete:
+    sql_template_name: dds_scd_load_without_delete
+    work_table: w_t0415_ev_txt
+    dds_table: t0415_ev_txt
+    pk_column_list:
+      - ev_id
+      - ev_txt_dict_cd
+    check_column: ev_id
+    work_where_cond: ev_txt_dict_cd NOT IN (47,48,49,50,56)
+
+  DDS__T0415_ev_txt_scd_load_without_delete_lazy:
+    sql_template_name: dds_scd_load_without_delete_lazy
+    work_table: w_t0415_ev_txt
+    dds_table: t0415_ev_txt
+    pk_column_list:
+      - ev_id
+      - ev_txt_dict_cd
+    check_column: ev_id
+    work_where_cond: ev_txt_dict_cd IN (47,48,49,50,56)
+    dq:
+      schema: dds
+      table: t0415_ev_txt
+      stop_on_dq_fail: false

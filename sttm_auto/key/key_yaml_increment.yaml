@@ -1,0 +1,221 @@
+# key.yaml increment: marketing keys (T0600/T0605/T0607, VK + TikTok + fixed GGL DQ)
+#                     and Iskra T0400/T0700 media_source filters (+ 'tiktokglobal_int')
+# Merge entries under the existing job map in config/key.yaml.
+key_jobs_increment:
+  GK__T0600_s01_api_ggl_campaigns:
+    key_table: k_t0600_s01_api_ggl_campaigns
+    source_column_list:
+      - campaign_id
+    source_schema: stg
+    source_table: s_api_ggl_campaigns
+    source_where_cond: null
+    dwh_range: 30000
+    dq:
+      schema: key
+      table: k_t0600_s01_api_ggl_campaigns
+      stop_on_dq_fail: true
+
+  GK__T0600_s01_api_vk_campaigns:
+    key_table: k_t0600_s01_api_vk_campaigns
+    source_column_list:
+      - id
+    source_schema: stg
+    source_table: s_api_vk_campaigns
+    source_where_cond: null
+    dwh_range: 40000
+    dq:
+      schema: key
+      table: k_t0600_s01_api_vk_campaigns
+      stop_on_dq_fail: true
+
+  GK__T0600_s01_api_tiktok_campaigns:
+    key_table: k_t0600_s01_api_tiktok_campaigns
+    source_column_list:
+      - campaign_id
+    source_schema: stg
+    source_table: s_api_tiktok_campaigns
+    source_where_cond: null
+    dwh_range: 50000
+
+  GK__T0605_s01_api_ggl_ad_grps:
+    key_table: k_t0605_s01_api_ggl_ad_grps
+    source_column_list:
+      - adgrp_id
+    source_schema: stg
+    source_table: s_api_ggl_ad_grps
+    source_where_cond: null
+    dwh_range: 200000
+    dq:
+      schema: key
+      table: k_t0605_s01_api_ggl_ad_grps
+      stop_on_dq_fail: true
+
+  GK__T0605_s01_api_vk_adgroups:
+    key_table: k_t0605_s01_api_vk_adgroups
+    source_column_list:
+      - id
+    source_schema: stg
+    source_table: s_api_vk_adgroups
+    source_where_cond: null
+    dwh_range: 300000
+    dq:
+      schema: key
+      table: k_t0605_s01_api_vk_adgroups
+      stop_on_dq_fail: true
+
+  GK__T0605_s01_api_tiktok_adgroups:
+    key_table: k_t0605_s01_api_tiktok_adgroups
+    source_column_list:
+      - adgroup_id
+    source_schema: stg
+    source_table: s_api_tiktok_adgroups
+    source_where_cond: null
+    dwh_range: 400000
+
+  GK__T0607_s01_api_ggl_ad_grp_ads:
+    key_table: k_t0607_s01_api_ggl_ad_grp_ads
+    source_column_list:
+      - adgrpad_ad_id
+    source_schema: stg
+    source_table: s_api_ggl_ad_grp_ads
+    source_where_cond: null
+    dwh_range: 200000
+    dq:
+      schema: key
+      table: k_t0607_s01_api_ggl_ad_grp_ads
+      stop_on_dq_fail: true
+
+  GK__T0607_s01_api_vk_ads:
+    key_table: k_t0607_s01_api_vk_ads
+    source_column_list:
+      - id
+    source_schema: stg
+    source_table: s_api_vk_ads
+    source_where_cond: null
+    dwh_range: 300000
+    dq:
+      schema: key
+      table: k_t0607_s01_api_vk_ads
+      stop_on_dq_fail: true
+
+  GK__T0607_s01_api_tiktok_ads:
+    key_table: k_t0607_s01_api_tiktok_ads
+    source_column_list:
+      - ad_id
+    source_schema: stg
+    source_table: s_api_tiktok_ads
+    source_where_cond: null
+    dwh_range: 400000
+
+  # --- Iskra T0400/T0700 blocks updated with 'tiktokglobal_int' ---
+  GK__T0400_s01_api_apf_in_app_events_report_iskra_andr:
+    key_table: k_t0400_s01_api_apf_in_app_events_report_iskra_andr
+    source_column_list:
+      - event_time
+      - event_name
+      - event_value
+      - appsflyer_id
+    source_schema: stg
+    source_table: s_api_apf_in_app_events_report_iskra_andr
+    source_where_cond: media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int')
+    dwh_range: 5300000000000
+    dq:
+      schema: key
+      table: k_t0400_s01_api_apf_in_app_events_report_iskra_andr
+      stop_on_dq_fail: true
+
+  GK__T0400_s01_api_apf_in_app_events_retarget_iskra_andr:
+    key_table: k_t0400_s01_api_apf_in_app_events_retarget_iskra_andr
+    source_column_list:
+      - event_time
+      - event_name
+      - event_value
+      - appsflyer_id
+    source_schema: stg
+    source_table: s_api_apf_in_app_events_retarget_iskra_andr
+    source_where_cond: media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int')
+    dwh_range: 5400000000000
+    dq:
+      schema: key
+      table: k_t0400_s01_api_apf_in_app_events_retarget_iskra_andr
+      stop_on_dq_fail: true
+
+  GK__T0400_s01_api_apf_in_app_events_report_iskra_ios:
+    key_table: k_t0400_s01_api_apf_in_app_events_report_iskra_ios
+    source_column_list:
+      - event_time
+      - event_name
+      - event_value
+      - appsflyer_id
+    source_schema: stg
+    source_table: s_api_apf_in_app_events_report_iskra_ios
+    source_where_cond: media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int')
+    dwh_range: 5500000000000
+    dq:
+      schema: key
+      table: k_t0400_s01_api_apf_in_app_events_report_iskra_ios
+      stop_on_dq_fail: true
+
+  GK__T0400_s01_api_apf_in_app_events_retarget_iskra_ios:
+    key_table: k_t0400_s01_api_apf_in_app_events_retarget_iskra_ios
+    source_column_list:
+      - event_time
+      - event_name
+      - event_value
+      - appsflyer_id
+    source_schema: stg
+    source_table: s_api_apf_in_app_events_retarget_iskra_ios
+    source_where_cond: media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int')
+    dwh_range: 5600000000000
+    dq:
+      schema: key
+      table: k_t0400_s01_api_apf_in_app_events_retarget_iskra_ios
+      stop_on_dq_fail: true
+
+  GK__T0700_s01_api_apf_in_app_events_report_iskra_andr:
+    key_table: k_t0700_s01_api_apf_in_app_events_report_iskra_andr
+    source_column_list:
+      - channel
+    source_schema: stg
+    source_table: s_api_apf_in_app_events_report_iskra_andr
+    source_where_cond: channel IS NOT NULL AND media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int')
+    dwh_range: 900000
+    dq:
+      schema: key
+      table: k_t0700_s01_api_apf_in_app_events_report_iskra_andr
+      stop_on_dq_fail: true
+
+  GK__T0700_s01_api_apf_in_app_events_retarget_iskra_andr:
+    key_table: k_t0700_s01_api_apf_in_app_events_retarget_iskra_andr
+    source_column_list:
+      - channel
+    source_schema: stg
+    source_table: s_api_apf_in_app_events_retarget_iskra_andr
+    source_where_cond: channel IS NOT NULL AND media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int')
+    dwh_range: 1000000
+    dq:
+      schema: key
+      table: k_t0700_s01_api_apf_in_app_events_retarget_iskra_andr
+      stop_on_dq_fail: true
+
+  GK__T0700_s01_api_apf_in_app_events_report_iskra_ios:
+    key_table: k_t0700_s01_api_apf_in_app_events_report_iskra_ios
+    source_column_list:
+      - channel
+    source_schema: stg
+    source_table: s_api_apf_in_app_events_report_iskra_ios
+    source_where_cond: channel IS NOT NULL AND media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int')
+    dwh_range: 1200000
+
+  GK__T0700_s01_api_apf_in_app_events_retarget_iskra_ios:
+    key_table: k_t0700_s01_api_apf_in_app_events_retarget_iskra_ios
+    source_column_list:
+      - channel
+    source_schema: stg
+    source_table: s_api_apf_in_app_events_retarget_iskra_ios
+    source_where_cond: channel IS NOT NULL AND media_source IN ('googleadwords_int', 'yandexdirect_int', 'Facebook Ads', 'tiktokglobal_int')
+    dwh_range: 1100000
+    dq:
+      schema: key
+      table: k_t0700_s01_api_apf_in_app_events_retarget_iskra_ios
+      stop_on_dq_fail: true
